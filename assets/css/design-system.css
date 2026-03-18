@@ -1,0 +1,984 @@
+/* =============================================================================
+   DESIGN SYSTEM — MacBook Neo Inspired
+   Extraído de: inspire/MacBook Neo - Apple (BR).html
+   ============================================================================= */
+
+/* -----------------------------------------------------------------------------
+   1. TOKENS DE COR
+   ----------------------------------------------------------------------------- */
+
+:root {
+  /* Fundos */
+  --color-bg-primary:        #000000;   /* Hero/dark sections */
+  --color-bg-secondary:      #1d1d1f;   /* Seções escuras intermediárias */
+  --color-bg-alt:            #f5f5f7;   /* Seções claras alternadas */
+  --color-bg-white:          #ffffff;   /* Cards e seções claras */
+  --color-bg-glass:          rgba(255, 255, 255, 0.08); /* Cards com glassmorphism escuro */
+  --color-bg-glass-light:    rgba(255, 255, 255, 0.72); /* Cards com glassmorphism claro */
+
+  /* Texto */
+  --color-text-primary-dark:  #f5f5f7;  /* Texto sobre fundos escuros */
+  --color-text-secondary-dark:#a1a1a6;  /* Texto secundário sobre fundo escuro */
+  --color-text-primary-light: #1d1d1f;  /* Texto sobre fundos claros */
+  --color-text-secondary-light:#6e6e73; /* Texto secundário sobre fundo claro */
+
+  /* Ação / Links */
+  --color-action:            #0071e3;   /* Azul Apple para links e CTAs */
+  --color-action-hover:      #0077ed;
+  --color-action-pressed:    #006edb;
+
+  /* Produto — cores das variantes do MacBook Neo */
+  --color-product-silver:    #e3e4e6;
+  --color-product-blush:     #f2b8c6;
+  --color-product-citrus:    #f4c542;
+  --color-product-indigo:    #3d3a6e;
+
+  /* Bordas */
+  --color-border-dark:       rgba(255, 255, 255, 0.16);
+  --color-border-light:      rgba(0, 0, 0, 0.10);
+
+  /* Overlay */
+  --color-overlay:           rgba(0, 0, 0, 0.56);
+}
+
+
+/* -----------------------------------------------------------------------------
+   2. TIPOGRAFIA
+   ----------------------------------------------------------------------------- */
+
+:root {
+  /* Família */
+  --font-sans: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont,
+               "Helvetica Neue", Arial, sans-serif;
+  --font-rounded: "SF Pro Rounded", -apple-system, BlinkMacSystemFont,
+               "Helvetica Neue", Arial, sans-serif;
+
+  /* Escala de tamanhos */
+  --text-eyebrow:    0.75rem;   /* 12px — label/eyebrow */
+  --text-caption:    0.875rem;  /* 14px */
+  --text-body-sm:    1rem;      /* 16px */
+  --text-body:       1.0625rem; /* 17px */
+  --text-body-lg:    1.125rem;  /* 18px */
+  --text-headline-sm:1.375rem;  /* 22px */
+  --text-headline:   1.75rem;   /* 28px */
+  --text-title-sm:   2.125rem;  /* 34px */
+  --text-title:      2.8125rem; /* 45px */
+  --text-display-sm: 3.5rem;    /* 56px */
+  --text-display:    4.5rem;    /* 72px */
+  --text-display-lg: 5.625rem;  /* 90px */
+  --text-mega:       7rem;      /* 112px — Hero headlines */
+
+  /* Pesos */
+  --weight-regular:  400;
+  --weight-medium:   500;
+  --weight-semibold: 600;
+  --weight-bold:     700;
+
+  /* Line-heights */
+  --leading-tight:   1.05;
+  --leading-snug:    1.2;
+  --leading-normal:  1.47;
+  --leading-relaxed: 1.6;
+
+  /* Letter-spacing */
+  --tracking-tight: -0.015em;
+  --tracking-normal: 0em;
+  --tracking-wide:  0.02em;
+  --tracking-wider: 0.06em;   /* eyebrow labels */
+}
+
+
+/* -----------------------------------------------------------------------------
+   3. ESPAÇAMENTO
+   ----------------------------------------------------------------------------- */
+
+:root {
+  --space-4:   0.25rem;  /*  4px */
+  --space-8:   0.5rem;   /*  8px */
+  --space-12:  0.75rem;  /* 12px */
+  --space-16:  1rem;     /* 16px */
+  --space-20:  1.25rem;  /* 20px */
+  --space-24:  1.5rem;   /* 24px */
+  --space-32:  2rem;     /* 32px */
+  --space-40:  2.5rem;   /* 40px */
+  --space-48:  3rem;     /* 48px */
+  --space-64:  4rem;     /* 64px */
+  --space-72:  4.5rem;   /* 72px */
+  --space-80:  5rem;     /* 80px */
+  --space-96:  6rem;     /* 96px */
+  --space-120: 7.5rem;   /* 120px */
+
+  /* Espaçamento de seção */
+  --section-spacing-sm:  var(--space-72);
+  --section-spacing-md:  var(--space-96);
+  --section-spacing-lg:  var(--space-120);
+}
+
+
+/* -----------------------------------------------------------------------------
+   4. LAYOUT E GRID
+   ----------------------------------------------------------------------------- */
+
+:root {
+  --container-max:      1440px;
+  --container-content:  980px;
+  --container-narrow:   692px;
+  --container-padding:  clamp(var(--space-20), 5vw, var(--space-80));
+
+  --grid-columns:       12;
+  --grid-gap:           var(--space-24);
+}
+
+/* Container base */
+.container {
+  width: 100%;
+  max-width: var(--container-content);
+  margin-inline: auto;
+  padding-inline: var(--container-padding);
+}
+
+.container--wide {
+  max-width: var(--container-max);
+}
+
+.container--narrow {
+  max-width: var(--container-narrow);
+}
+
+/* Grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), 1fr);
+  gap: var(--grid-gap);
+}
+
+
+/* -----------------------------------------------------------------------------
+   5. BORDER RADIUS
+   ----------------------------------------------------------------------------- */
+
+:root {
+  --radius-sm:   0.5rem;    /* 8px */
+  --radius-md:   0.75rem;   /* 12px */
+  --radius-lg:   1.25rem;   /* 20px */
+  --radius-xl:   2rem;      /* 32px */
+  --radius-2xl:  2.5rem;    /* 40px */
+  --radius-pill: 9999px;
+}
+
+
+/* -----------------------------------------------------------------------------
+   6. SOMBRAS E ELEVAÇÃO
+   ----------------------------------------------------------------------------- */
+
+:root {
+  --shadow-sm:  0 2px 8px rgba(0, 0, 0, 0.12);
+  --shadow-md:  0 4px 20px rgba(0, 0, 0, 0.18);
+  --shadow-lg:  0 8px 40px rgba(0, 0, 0, 0.24);
+  --shadow-xl:  0 20px 60px rgba(0, 0, 0, 0.32);
+  --shadow-glow-blue: 0 0 40px rgba(0, 113, 227, 0.30);
+}
+
+
+/* -----------------------------------------------------------------------------
+   7. ANIMAÇÕES E TRANSIÇÕES
+   ----------------------------------------------------------------------------- */
+
+:root {
+  --duration-fast:   150ms;
+  --duration-normal: 250ms;
+  --duration-slow:   400ms;
+  --duration-slower: 700ms;
+
+  --ease-default:  cubic-bezier(0.25, 0.46, 0.45, 0.94);  /* easeOutQuad */
+  --ease-spring:   cubic-bezier(0.34, 1.56, 0.64, 1);      /* spring */
+  --ease-in-out:   cubic-bezier(0.45, 0, 0.55, 1);         /* easeInOutQuad */
+  --ease-out:      cubic-bezier(0.16, 1, 0.3, 1);          /* easeOutExpo */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* -----------------------------------------------------------------------------
+   8. CAMADAS Z-INDEX
+   ----------------------------------------------------------------------------- */
+
+:root {
+  --z-below:    -1;
+  --z-base:      0;
+  --z-raised:   10;
+  --z-dropdown: 20;
+  --z-sticky:   30;
+  --z-overlay:  40;
+  --z-modal:    50;
+  --z-toast:    60;
+}
+
+
+/* -----------------------------------------------------------------------------
+   9. RESET E BASE
+   ----------------------------------------------------------------------------- */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-normal);
+  color: var(--color-text-primary-light);
+  background-color: var(--color-bg-white);
+}
+
+img, video {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--color-action);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-default);
+}
+
+a:hover {
+  color: var(--color-action-hover);
+}
+
+
+/* -----------------------------------------------------------------------------
+   10. COMPONENTES
+
+   10.1 Tipografia
+   ----------------------------------------------------------------------------- */
+
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: var(--text-eyebrow);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--color-text-secondary-light);
+}
+
+.eyebrow--dark {
+  color: var(--color-text-secondary-dark);
+}
+
+.headline-mega {
+  font-size: clamp(var(--text-display), 8vw, var(--text-mega));
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--leading-tight);
+}
+
+.headline-display {
+  font-size: clamp(var(--text-title), 5vw, var(--text-display));
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--leading-tight);
+}
+
+.headline-section {
+  font-size: clamp(var(--text-title-sm), 3.5vw, var(--text-display-sm));
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--leading-snug);
+}
+
+.headline-card {
+  font-size: clamp(var(--text-headline), 2.5vw, var(--text-title-sm));
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--leading-snug);
+}
+
+.body-large {
+  font-size: var(--text-body-lg);
+  line-height: var(--leading-relaxed);
+  color: var(--color-text-secondary-light);
+}
+
+.body-large--dark {
+  color: var(--color-text-secondary-dark);
+}
+
+/* Gradient text (Apple style) */
+.gradient-text {
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-size: 200% auto;
+  animation: gradient-shift 4s ease infinite;
+}
+
+.gradient-text--blue {
+  background-image: linear-gradient(90deg, #2997ff, #0071e3, #9b6cfc, #2997ff);
+}
+
+.gradient-text--warm {
+  background-image: linear-gradient(90deg, #f4c542, #f97316, #f2b8c6, #f4c542);
+}
+
+@keyframes gradient-shift {
+  0%   { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+
+/* -----------------------------------------------------------------------------
+   10.2 Botões
+   ----------------------------------------------------------------------------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  padding: 0.6875rem 1.375rem;  /* 11px 22px — padrão Apple */
+  border-radius: var(--radius-pill);
+  font-family: var(--font-sans);
+  font-size: var(--text-caption);
+  font-weight: var(--weight-regular);
+  line-height: 1;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition:
+    background-color var(--duration-fast) var(--ease-default),
+    color var(--duration-fast) var(--ease-default),
+    border-color var(--duration-fast) var(--ease-default),
+    box-shadow var(--duration-fast) var(--ease-default);
+  text-decoration: none;
+  white-space: nowrap;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--color-action);
+  outline-offset: 2px;
+}
+
+/* Primário — fundo sólido azul */
+.btn--primary {
+  background-color: var(--color-action);
+  color: #ffffff;
+}
+
+.btn--primary:hover {
+  background-color: var(--color-action-hover);
+  color: #ffffff;
+}
+
+.btn--primary:active {
+  background-color: var(--color-action-pressed);
+}
+
+/* Secundário — ghost claro */
+.btn--secondary {
+  background-color: transparent;
+  color: var(--color-action);
+  border-color: var(--color-action);
+}
+
+.btn--secondary:hover {
+  background-color: rgba(0, 113, 227, 0.06);
+}
+
+/* Neutro escuro — para fundo escuro */
+.btn--dark {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.20);
+  backdrop-filter: blur(8px);
+}
+
+.btn--dark:hover {
+  background-color: rgba(255, 255, 255, 0.20);
+  color: #ffffff;
+}
+
+/* Link button — apenas texto com seta */
+.btn--link {
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: 0;
+  color: var(--color-action);
+  font-size: var(--text-body);
+}
+
+.btn--link::after {
+  content: " →";
+  display: inline;
+}
+
+.btn--link:hover {
+  text-decoration: underline;
+}
+
+/* Tamanho grande */
+.btn--lg {
+  padding: 0.875rem 1.75rem;
+  font-size: var(--text-body-sm);
+}
+
+
+/* -----------------------------------------------------------------------------
+   10.3 Navigation
+   ----------------------------------------------------------------------------- */
+
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-sticky);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 3rem;        /* 48px — altura Apple nav */
+  padding-inline: var(--space-24);
+  background-color: rgba(22, 22, 23, 0.72);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 0.5px solid rgba(255, 255, 255, 0.12);
+}
+
+.nav--light {
+  background-color: rgba(255, 255, 255, 0.72);
+  border-bottom-color: rgba(0, 0, 0, 0.08);
+}
+
+.nav__logo {
+  display: flex;
+  align-items: center;
+  color: inherit;
+  text-decoration: none;
+}
+
+.nav__links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-24);
+  list-style: none;
+}
+
+.nav__link {
+  font-size: var(--text-eyebrow);
+  letter-spacing: var(--tracking-normal);
+  color: rgba(255, 255, 255, 0.92);
+  text-decoration: none;
+  transition: opacity var(--duration-fast) var(--ease-default);
+}
+
+.nav__link:hover {
+  opacity: 0.6;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.nav--light .nav__link {
+  color: var(--color-text-primary-light);
+}
+
+
+/* -----------------------------------------------------------------------------
+   10.4 Hero / Marquee Section
+   ----------------------------------------------------------------------------- */
+
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100svh;
+  padding-top: 6rem;   /* clearance da nav */
+  padding-bottom: var(--space-80);
+  text-align: center;
+  background-color: var(--color-bg-primary);
+  overflow: hidden;
+}
+
+.hero__eyebrow {
+  composes: eyebrow eyebrow--dark;
+  margin-bottom: var(--space-16);
+}
+
+.hero__headline {
+  composes: headline-mega;
+  color: var(--color-text-primary-dark);
+  max-width: 18ch;
+  margin-inline: auto;
+  margin-bottom: var(--space-24);
+}
+
+.hero__body {
+  font-size: var(--text-headline-sm);
+  font-weight: var(--weight-regular);
+  color: var(--color-text-secondary-dark);
+  max-width: 40ch;
+  margin-inline: auto;
+  margin-bottom: var(--space-40);
+  line-height: var(--leading-relaxed);
+}
+
+.hero__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-20);
+  margin-bottom: var(--space-48);
+}
+
+.hero__pricing {
+  font-size: var(--text-caption);
+  color: var(--color-text-secondary-dark);
+}
+
+.hero__media {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  margin-inline: auto;
+  margin-top: var(--space-64);
+}
+
+
+/* -----------------------------------------------------------------------------
+   10.5 Cards
+   ----------------------------------------------------------------------------- */
+
+.card {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  background-color: var(--color-bg-alt);
+}
+
+.card--dark {
+  background-color: var(--color-bg-secondary);
+}
+
+.card--glass {
+  background-color: var(--color-bg-glass);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 0.5px solid var(--color-border-dark);
+}
+
+.card--glass-light {
+  background-color: var(--color-bg-glass-light);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 0.5px solid var(--color-border-light);
+}
+
+.card__caption {
+  padding: var(--space-32);
+}
+
+.card__eyebrow {
+  composes: eyebrow;
+  margin-bottom: var(--space-12);
+}
+
+.card__headline {
+  composes: headline-card;
+  color: var(--color-text-primary-light);
+  margin-bottom: var(--space-16);
+}
+
+.card--dark .card__headline {
+  color: var(--color-text-primary-dark);
+}
+
+.card__body {
+  font-size: var(--text-body-sm);
+  color: var(--color-text-secondary-light);
+  line-height: var(--leading-relaxed);
+}
+
+.card--dark .card__body {
+  color: var(--color-text-secondary-dark);
+}
+
+.card__media {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.card__media img,
+.card__media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Hover */
+.card--interactive {
+  cursor: pointer;
+  transition: transform var(--duration-normal) var(--ease-out),
+              box-shadow var(--duration-normal) var(--ease-out);
+}
+
+.card--interactive:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+
+/* -----------------------------------------------------------------------------
+   10.6 Bento Grid (Feature Cards)
+   ----------------------------------------------------------------------------- */
+
+.bento {
+  display: grid;
+  gap: var(--space-12);
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.bento__item {
+  composes: card;
+  min-height: 400px;
+  display: flex;
+  flex-direction: column;
+}
+
+.bento__item--tall {
+  grid-row: span 2;
+}
+
+.bento__item--wide {
+  grid-column: span 2;
+}
+
+.bento__item--dark {
+  composes: card--dark;
+}
+
+.bento__content {
+  composes: card__caption;
+  margin-top: auto;
+}
+
+
+/* -----------------------------------------------------------------------------
+   10.7 Section Layout
+   ----------------------------------------------------------------------------- */
+
+.section {
+  padding-block: var(--section-spacing-md);
+}
+
+.section--dark {
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary-dark);
+}
+
+.section--alt {
+  background-color: var(--color-bg-alt);
+}
+
+.section__header {
+  text-align: center;
+  margin-bottom: var(--space-64);
+}
+
+.section__header--left {
+  text-align: left;
+}
+
+.section__eyebrow {
+  composes: eyebrow;
+  margin-bottom: var(--space-16);
+}
+
+.section__headline {
+  composes: headline-section;
+  max-width: 20ch;
+  margin-inline: auto;
+  margin-bottom: var(--space-24);
+}
+
+.section__header--left .section__headline {
+  margin-inline: 0;
+}
+
+.section__description {
+  font-size: var(--text-body-lg);
+  color: var(--color-text-secondary-light);
+  max-width: 50ch;
+  margin-inline: auto;
+  line-height: var(--leading-relaxed);
+}
+
+.section--dark .section__eyebrow {
+  color: var(--color-text-secondary-dark);
+}
+
+.section--dark .section__headline {
+  color: var(--color-text-primary-dark);
+}
+
+.section--dark .section__description {
+  color: var(--color-text-secondary-dark);
+}
+
+
+/* -----------------------------------------------------------------------------
+   10.8 Color Swatch Nav (Seletor de cor de produto)
+   ----------------------------------------------------------------------------- */
+
+.color-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  list-style: none;
+}
+
+.color-nav__item {}
+
+.color-nav__swatch {
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--radius-pill);
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform var(--duration-fast) var(--ease-default),
+              border-color var(--duration-fast) var(--ease-default);
+}
+
+.color-nav__swatch:hover {
+  transform: scale(1.1);
+}
+
+.color-nav__swatch.is-active {
+  border-color: var(--color-action);
+}
+
+/* Cores do produto */
+.color-nav__swatch--silver { background-color: var(--color-product-silver); }
+.color-nav__swatch--blush  { background-color: var(--color-product-blush); }
+.color-nav__swatch--citrus { background-color: var(--color-product-citrus); }
+.color-nav__swatch--indigo { background-color: var(--color-product-indigo); }
+
+
+/* -----------------------------------------------------------------------------
+   10.9 Dot Navigation
+   ----------------------------------------------------------------------------- */
+
+.dotnav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  list-style: none;
+}
+
+.dotnav__link {
+  display: block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: var(--radius-pill);
+  background-color: rgba(0, 0, 0, 0.24);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-default),
+              transform var(--duration-fast) var(--ease-default);
+}
+
+.dotnav__link.is-active {
+  background-color: var(--color-text-primary-light);
+  transform: scale(1.25);
+}
+
+.dotnav--dark .dotnav__link {
+  background-color: rgba(255, 255, 255, 0.32);
+}
+
+.dotnav--dark .dotnav__link.is-active {
+  background-color: #ffffff;
+}
+
+
+/* -----------------------------------------------------------------------------
+   10.10 Inline Video Player
+   ----------------------------------------------------------------------------- */
+
+.video-wrapper {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.video-wrapper video {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.play-pause {
+  position: absolute;
+  bottom: var(--space-16);
+  right: var(--space-16);
+  width: 2.5rem;
+  height: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-pill);
+  background-color: rgba(0, 0, 0, 0.48);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  color: #ffffff;
+  border: none;
+  transition: background-color var(--duration-fast) var(--ease-default);
+}
+
+.play-pause:hover {
+  background-color: rgba(0, 0, 0, 0.64);
+}
+
+
+/* -----------------------------------------------------------------------------
+   11. UTILITÁRIOS
+   ----------------------------------------------------------------------------- */
+
+/* Visibilidade */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Texto */
+.text-center  { text-align: center; }
+.text-left    { text-align: left; }
+.text-right   { text-align: right; }
+.text-balance { text-wrap: balance; }
+
+/* Cores de texto */
+.text-primary   { color: var(--color-text-primary-light); }
+.text-secondary { color: var(--color-text-secondary-light); }
+.text-white     { color: #ffffff; }
+.text-action    { color: var(--color-action); }
+
+/* Display */
+.hidden { display: none; }
+.flex   { display: flex; }
+.grid   { display: grid; }
+
+/* Flex */
+.items-center   { align-items: center; }
+.justify-center { justify-content: center; }
+.gap-sm         { gap: var(--space-12); }
+.gap-md         { gap: var(--space-24); }
+.gap-lg         { gap: var(--space-48); }
+
+/* Divisor */
+.divider {
+  border: none;
+  border-top: 0.5px solid var(--color-border-light);
+  margin-block: var(--space-48);
+}
+
+.divider--dark {
+  border-top-color: var(--color-border-dark);
+}
+
+
+/* -----------------------------------------------------------------------------
+   12. RESPONSIVIDADE
+   Breakpoints replicando padrão Apple:
+     small  → max 734px
+     medium → max 1068px
+     large  → max 1440px
+   ----------------------------------------------------------------------------- */
+
+/* Large (até 1440px) */
+@media (max-width: 1440px) {
+  :root {
+    --section-spacing-lg: var(--space-96);
+  }
+}
+
+/* Medium (até 1068px — tablet) */
+@media (max-width: 1068px) {
+  :root {
+    --section-spacing-md: var(--space-80);
+    --section-spacing-sm: var(--space-64);
+    --grid-gap: var(--space-16);
+  }
+
+  .bento {
+    gap: var(--space-8);
+  }
+
+  .section__headline {
+    max-width: 100%;
+  }
+}
+
+/* Small (até 734px — mobile) */
+@media (max-width: 734px) {
+  :root {
+    --section-spacing-md: var(--space-72);
+    --section-spacing-sm: var(--space-48);
+    --container-padding: var(--space-20);
+    --grid-gap: var(--space-8);
+  }
+
+  .bento {
+    grid-template-columns: 1fr;
+  }
+
+  .bento__item--tall,
+  .bento__item--wide {
+    grid-column: span 1;
+    grid-row: span 1;
+  }
+
+  .hero__body {
+    font-size: var(--text-body-lg);
+  }
+
+  .hero__ctas {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .nav__links {
+    display: none;  /* esconder no mobile — usar hamburger */
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

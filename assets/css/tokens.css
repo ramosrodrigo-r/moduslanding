@@ -1,0 +1,127 @@
+/* =============================================================================
+   TOKENS — MacBook Neo Design System
+   Arquivo de tokens puros (sem classes). Importe antes de qualquer outro CSS.
+   ============================================================================= */
+
+:root {
+
+  /* --- CORES --- */
+
+  /* Fundos */
+  --ds-bg-0:        #000000;
+  --ds-bg-1:        #1d1d1f;
+  --ds-bg-2:        #f5f5f7;
+  --ds-bg-3:        #ffffff;
+
+  /* Texto */
+  --ds-text-on-dark-1:  #f5f5f7;
+  --ds-text-on-dark-2:  #a1a1a6;
+  --ds-text-on-light-1: #1d1d1f;
+  --ds-text-on-light-2: #6e6e73;
+
+  /* Ação */
+  --ds-action:            #0071e3;
+  --ds-action-hover:      #0077ed;
+  --ds-action-pressed:    #006edb;
+
+  /* Produto */
+  --ds-silver:  #e3e4e6;
+  --ds-blush:   #f2b8c6;
+  --ds-citrus:  #f4c542;
+  --ds-indigo:  #3d3a6e;
+
+  /* Bordas */
+  --ds-border-dark:  rgba(255,255,255,.16);
+  --ds-border-light: rgba(0,0,0,.10);
+
+  /* --- TIPOGRAFIA --- */
+
+  --ds-font:  -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+              "Helvetica Neue", Arial, sans-serif;
+
+  --ds-text-10:  0.625rem;   /* 10px */
+  --ds-text-12:  0.75rem;    /* 12px */
+  --ds-text-14:  0.875rem;   /* 14px */
+  --ds-text-16:  1rem;       /* 16px */
+  --ds-text-17:  1.0625rem;  /* 17px */
+  --ds-text-18:  1.125rem;   /* 18px */
+  --ds-text-22:  1.375rem;   /* 22px */
+  --ds-text-28:  1.75rem;    /* 28px */
+  --ds-text-34:  2.125rem;   /* 34px */
+  --ds-text-45:  2.8125rem;  /* 45px */
+  --ds-text-56:  3.5rem;     /* 56px */
+  --ds-text-72:  4.5rem;     /* 72px */
+  --ds-text-96:  6rem;       /* 96px */
+  --ds-text-112: 7rem;       /* 112px */
+
+  --ds-weight-regular:  400;
+  --ds-weight-medium:   500;
+  --ds-weight-semibold: 600;
+  --ds-weight-bold:     700;
+
+  --ds-leading-tight:   1.05;
+  --ds-leading-snug:    1.2;
+  --ds-leading-normal:  1.47;
+  --ds-leading-relaxed: 1.6;
+
+  --ds-tracking-tight:  -0.015em;
+  --ds-tracking-wide:   0.06em;
+
+  /* --- ESPAÇAMENTO --- */
+
+  --ds-s-4:   0.25rem;
+  --ds-s-8:   0.5rem;
+  --ds-s-12:  0.75rem;
+  --ds-s-16:  1rem;
+  --ds-s-20:  1.25rem;
+  --ds-s-24:  1.5rem;
+  --ds-s-32:  2rem;
+  --ds-s-40:  2.5rem;
+  --ds-s-48:  3rem;
+  --ds-s-64:  4rem;
+  --ds-s-72:  4.5rem;
+  --ds-s-80:  5rem;
+  --ds-s-96:  6rem;
+  --ds-s-120: 7.5rem;
+
+  /* --- BORDAS --- */
+
+  --ds-radius-sm:   0.5rem;
+  --ds-radius-md:   0.75rem;
+  --ds-radius-lg:   1.25rem;
+  --ds-radius-xl:   2rem;
+  --ds-radius-2xl:  2.5rem;
+  --ds-radius-pill: 9999px;
+
+  /* --- SOMBRAS --- */
+
+  --ds-shadow-sm: 0 2px 8px rgba(0,0,0,.12);
+  --ds-shadow-md: 0 4px 20px rgba(0,0,0,.18);
+  --ds-shadow-lg: 0 8px 40px rgba(0,0,0,.24);
+  --ds-shadow-xl: 0 20px 60px rgba(0,0,0,.32);
+
+  /* --- ANIMAÇÃO --- */
+
+  --ds-dur-fast:   150ms;
+  --ds-dur-normal: 250ms;
+  --ds-dur-slow:   400ms;
+
+  --ds-ease-default: cubic-bezier(.25,.46,.45,.94);
+  --ds-ease-spring:  cubic-bezier(.34,1.56,.64,1);
+  --ds-ease-out:     cubic-bezier(.16,1,.3,1);
+
+  /* --- Z-INDEX --- */
+
+  --ds-z-raised:   10;
+  --ds-z-dropdown: 20;
+  --ds-z-sticky:   30;
+  --ds-z-overlay:  40;
+  --ds-z-modal:    50;
+
+  /* --- LAYOUT --- */
+
+  --ds-container-max:     1440px;
+  --ds-container-content: 980px;
+  --ds-container-narrow:  692px;
+  --ds-nav-height:        3rem;  /* 48px */
+}
